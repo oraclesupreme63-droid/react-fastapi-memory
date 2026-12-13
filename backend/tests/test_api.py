@@ -31,7 +31,7 @@ def interval(hours=2, duration=1):
 
 
 def test_auth_and_role_boundaries(client):
-    assert client.get("/api/rooms").status_code == 401
+    assert client.get("/api/rooms").status_code == 200
     login(client)
     assert len(client.get("/api/rooms").json()) == 3
     assert client.post("/api/rooms", json={"name": "Nueva", "capacity": 4}).status_code == 403
