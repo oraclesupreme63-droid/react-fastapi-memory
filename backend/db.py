@@ -66,11 +66,12 @@ def initialize():
                 ON reservations (user_id, start_at);
             """
         )
+        seed_rooms(connection)
         if os.environ.get("SALAFLOW_SEED_DEMO", "1") == "1":
-            seed_demo(connection)
+            seed_demo_users(connection)
 
 
-def seed_demo(connection):
+def seed_demo_users(connection):
     from time import time
 
     now = int(time())
@@ -84,6 +85,9 @@ def seed_demo(connection):
                 "INSERT INTO users (email, password_hash, role, created_at) VALUES (?, ?, ?, ?)",
                 (email, password_hasher.hash(password), role, now),
             )
+
+
+def seed_rooms(connection):
     if connection.execute("SELECT 1 FROM rooms LIMIT 1").fetchone():
         return
     for name, description, capacity, equipment in (

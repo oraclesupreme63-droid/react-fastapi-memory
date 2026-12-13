@@ -9,11 +9,13 @@ import sqlite3
 import time
 from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
+from pathlib import Path
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from fastapi import Cookie, Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from db import connect, initialize
@@ -39,6 +41,10 @@ async def check_origin(request: Request, call_next):
         allowed = os.environ.get(
             "SALAFLOW_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000"
         ).split(",")
+        host = request.headers.get("host", "")
+        scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
+        if host:
+            allowed.append(f"{scheme}://{host}")
         if origin and origin not in allowed:
             return JSONResponse({"detail": "Origen no permitido"}, status_code=403)
     return await call_next(request)
@@ -224,11 +230,18 @@ def me(user=Depends(current_user)):
 
 
 @app.get("/api/rooms")
-def list_rooms(user=Depends(current_user)):
+def list_rooms():
     with closing(connect()) as connection:
         rows = connection.execute(
-            "SELECT * FROM rooms" + ("" if user["role"] == "admin" else " WHERE active = 1") + " ORDER BY name"
+            "SELECT * FROM rooms WHERE active = 1 ORDER BY name"
         ).fetchall()
+    return [room_dict(row) for row in rows]
+
+
+@app.get("/api/admin/rooms")
+def list_admin_rooms(_admin=Depends(require_admin)):
+    with closing(connect()) as connection:
+        rows = connection.execute("SELECT * FROM rooms ORDER BY name").fetchall()
     return [room_dict(row) for row in rows]
 
 
@@ -272,7 +285,6 @@ def room_reservations(
     room_id: int,
     from_at: datetime = Query(alias="from"),
     to_at: datetime = Query(alias="to"),
-    _user=Depends(current_user),
 ):
     start, end = date_timestamp(from_at), date_timestamp(to_at)
     if end <= start:
@@ -376,3 +388,8 @@ def cancel_reservation(reservation_id: int, user=Depends(current_user)):
                 connection.execute("ROLLBACK")
             raise
     return reservation_dict(row)
+
+
+DIST_DIR = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if DIST_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=DIST_DIR, html=True), name="frontend")
