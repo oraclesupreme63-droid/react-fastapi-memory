@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: salaflow-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SALAFLOW_DB_PATH
+        value: /tmp/salaflow.db
+      - key: SALAFLOW_SEED_DEMO
+        value: "0"
+      - key: SALAFLOW_SECURE_COOKIE
+        value: "1"
