@@ -1,0 +1,5 @@
+-r requirements.txt
+htt
+px>=0.27,<1
+pytest>=8,<10
+
