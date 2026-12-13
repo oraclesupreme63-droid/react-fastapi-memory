@@ -156,6 +156,7 @@ h2{letter-spacing:-.025em}
 .booking-form select{padding:10px;font-size:12px}
 .booking-form .button{padding:12px}
 .booking-form small{font-size:10px;line-height:1.5;color:#a1afa4;text-align:center}
+.guest-cta p{font-size:12px;line-height:1.6;color:#748b7c;margin:0}
 .panel{padding:25px;margin-top:23px}
 .panel .section-title-row{padding-bottom:15px;border-bottom:1px solid #edf1ed;margin-bottom:4px}
 .booking-row{display:flex;align-items:center;gap:17px;padding:16px 3px;border-bottom:1px solid #f0f3f0}
