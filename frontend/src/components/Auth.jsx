@@ -3,7 +3,7 @@ import { api } from '../api'
 import { Icon } from '../icons'
 import Brand from './Brand'
 
-export default function Auth({ onAuth }) {
+export default function Auth({ onAuth, onGuest }) {
   const [mode, setMode] = useState('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -42,7 +42,8 @@ export default function Auth({ onAuth }) {
     <main className="auth-panel"><div className="auth-mobile-brand"><Brand /></div><div className="auth-form-wrap"><div className="auth-overline">BIENVENIDO A SALAFLOW</div><h2>{mode === 'login' ? 'Qué bueno verte de nuevo' : 'Crea tu cuenta'}</h2><p className="muted">{mode === 'login' ? 'Ingresa para encontrar tu próximo espacio.' : 'Empieza a reservar salas para tu equipo.'}</p>
       <form onSubmit={submit} className="auth-form"><label>Correo electrónico<input type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="tu@empresa.com" required autoComplete="email" /></label><label>Contraseña<input type="password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Mínimo 8 caracteres" required minLength={8} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>{error && <div className="alert error" role="alert">{error}</div>}<button className="button primary wide" disabled={busy}>{busy ? 'Un momento…' : mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'} <Icon name="arrow" size={18} /></button></form>
       <p className="switch-auth">{mode === 'login' ? '¿Aún no tienes cuenta?' : '¿Ya tienes cuenta?'} <button className="text-button" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError('') }}>{mode === 'login' ? 'Regístrate' : 'Inicia sesión'}</button></p>
-      <div className="demo-access"><span>ACCESO DE DEMOSTRACIÓN</span><div><button onClick={() => fillDemo('user')}>Entrar como usuario <Icon name="chevron" size={16} /></button><button onClick={() => fillDemo('admin')}>Entrar como administrador <Icon name="chevron" size={16} /></button></div></div>
+      <button className="button subtle wide" onClick={onGuest}>Explorar salas sin cuenta <Icon name="arrow" size={18} /></button>
+      {import.meta.env.VITE_DEMO_ACCOUNTS !== '0' && <div className="demo-access"><span>ACCESO DE DEMOSTRACIÓN LOCAL</span><div><button onClick={() => fillDemo('user')}>Entrar como usuario <Icon name="chevron" size={16} /></button><button onClick={() => fillDemo('admin')}>Entrar como administrador <Icon name="chevron" size={16} /></button></div></div>}
     </div></main>
   </div>
 }
