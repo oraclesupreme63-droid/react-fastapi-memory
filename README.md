@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SalaFlow
 
 Sistema de reservas de salas de reuniones construido con **React + Vite**, **FastAPI** y **SQLite**. La aplicación permite consultar disponibilidad, reservar espacios y administrar salas. Su regla principal se ejecuta en el servidor: **dos reservas activas de la misma sala no pueden solaparse**, incluso si llegan al mismo tiempo.
@@ -100,3 +101,7 @@ El workflow de GitHub Actions ejecuta estas comprobaciones en cada push y pull r
 | `SALAFLOW_SECURE_COOKIE` | `0` | Usa `1` cuando el sitio se sirva sobre HTTPS |
 
 El proyecto está preparado como **demo local reproducible**. Las cuentas de ejemplo y el modo HTTP local no son una configuración de despliegue público.
+=======
+# react-fastapi-memory
+A full-stack task management application built with React, FastAPI and in-memory SQLite.
+>>>>>>> 75b2f01f6a27e926d5f848e31a5a9cae403f73a4
